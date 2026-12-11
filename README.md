@@ -10,6 +10,7 @@
 ![C#](https://img.shields.io/badge/C%23-12-239120?style=for-the-badge&logo=csharp&logoColor=white)
 ![WPF](https://img.shields.io/badge/WPF-XAML-0C54C2?style=for-the-badge&logo=windows&logoColor=white)
 ![Platform](https://img.shields.io/badge/Windows-only-0078D6?style=for-the-badge&logo=windows11&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/Licence-MIT-yellow?style=for-the-badge)](LICENSE)
 
 </div>
 
@@ -24,6 +25,7 @@
 - [Structure du projet](#structure-du-projet)
 - [Notions abordées](#notions-abordées)
 - [Mémo : méthode statique ou méthode d'instance](#mémo--méthode-statique-ou-méthode-dinstance)
+- [Licence](#licence)
 
 ---
 
@@ -147,6 +149,12 @@ calc.Ajouter(5);                              // appel sur l'objet
 - **Complexité accrue** : gérer l'état des objets complique le code et les tests unitaires.
 
 </details>
+
+---
+
+## Licence
+
+Ce projet est distribué sous licence **MIT**. Voir le fichier [LICENSE](LICENSE).
 
 ---
 
