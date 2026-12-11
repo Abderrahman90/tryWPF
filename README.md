@@ -1,28 +1,157 @@
-# C# and tryWPF
-La différence entre rendre une méthode statique ou créer une instance pour accéder à une méthode non statique dans C# touche plusieurs aspects importants en termes de conception du code, de performance et de flexibilité. Voici une analyse plus détaillée des deux approches:
+<div align="center">
 
-1. Méthode statique (static)
-Caractéristiques :
-Accès direct sans instance : Une méthode statique est directement associée à la classe elle-même et peut être appelée sans avoir besoin de créer une instance de la classe.
-Partage des données : Les méthodes statiques ne peuvent pas accéder aux membres d'instance (non statiques) de la classe, mais elles peuvent manipuler des données statiques de la classe.
-Utilisation typique : Les méthodes statiques sont souvent utilisées pour les utilitaires ou les opérations qui ne dépendent pas d'un état d'objet spécifique (par exemple, des calculs mathématiques, des services globalement partagés).
-Avantages :
-Simplicité : Pas besoin de créer une instance de la classe pour accéder à la méthode, ce qui simplifie l'appel.
-Performance : Les appels aux méthodes statiques sont légèrement plus rapides que ceux des méthodes d'instance, car ils ne nécessitent pas la création ou l'accès à des objets d'instance.
-Design cohérent : Idéal pour les utilitaires ou les services globaux qui n'ont pas besoin d'un état particulier.
-Inconvénients :
-Manque de flexibilité : Les méthodes statiques ne peuvent pas accéder aux données d'instance de la classe, limitant leur usage dans des scénarios où l'état d'objet est nécessaire.
-Difficulté pour les tests unitaires : Les méthodes statiques peuvent rendre les tests unitaires plus difficiles, surtout si elles sont fortement couplées à d'autres parties du code.
-2. Méthode d'instance (non statique)
-Caractéristiques :
-Accès via une instance : Une méthode d'instance nécessite que vous créiez un objet de la classe avant de pouvoir l'appeler. Cette approche implique que la méthode peut interagir avec l'état interne de l'objet (les variables d'instance).
-Encapsulation et flexibilité : Les méthodes d'instance ont accès à l'état propre à chaque objet créé à partir de la classe, ce qui permet une grande flexibilité.
-Avantages :
-Accès à l'état de l'objet : Les méthodes d'instance peuvent accéder et manipuler les données spécifiques à une instance d'objet.
-Flexibilité : Elles permettent de gérer des situations où chaque objet doit maintenir un état particulier.
-Facilité d'extension : Les méthodes d'instance peuvent être utilisées avec des techniques d'héritage et de polymorphisme, permettant une extensibilité du code.
-Inconvénients :
-Création d'instance nécessaire : Vous devez créer un objet de la classe avant d'appeler une méthode d'instance, ce qui peut entraîner un coût supplémentaire en termes de mémoire et de performance, surtout si vous avez beaucoup d'objets à instancier.
-Complexité accrue : La gestion de l'état de l'objet et la nécessité de maintenir des instances peuvent ajouter une couche de complexité à votre code, notamment pour les tests unitaires.
+<img src="WpfApp1/WPF%20blue.png" alt="Logo WPF" width="110"/>
 
-![image](https://github.com/user-attachments/assets/aa9bb900-52fa-4892-9043-e69d193c1580)
+# tryWPF
+
+**Petit projet d'apprentissage C# / WPF : formulaire de saisie avec styles XAML personnalisés.**
+
+![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-12-239120?style=for-the-badge&logo=csharp&logoColor=white)
+![WPF](https://img.shields.io/badge/WPF-XAML-0C54C2?style=for-the-badge&logo=windows&logoColor=white)
+![Platform](https://img.shields.io/badge/Windows-only-0078D6?style=for-the-badge&logo=windows11&logoColor=white)
+
+</div>
+
+---
+
+## Sommaire
+
+- [Aperçu](#aperçu)
+- [Fonctionnalités](#fonctionnalités)
+- [Prérequis](#prérequis)
+- [Installation et lancement](#installation-et-lancement)
+- [Structure du projet](#structure-du-projet)
+- [Notions abordées](#notions-abordées)
+- [Mémo : méthode statique ou méthode d'instance](#mémo--méthode-statique-ou-méthode-dinstance)
+
+---
+
+## Aperçu
+
+![Capture de l'application](https://github.com/user-attachments/assets/aa9bb900-52fa-4892-9043-e69d193c1580)
+
+La fenêtre **« Gestion WPF »** propose deux champs texte, une liste déroulante et un bouton d'envoi.
+
+## Fonctionnalités
+
+- Deux champs de saisie (`Input A`, `Input B`) aux **coins arrondis**, grâce à un `ControlTemplate` personnalisé
+- Une **liste déroulante** (`Input C`) pour choisir un système d'exploitation : Windows, Linux, macOS, iOS, Android
+- Un bouton **« Envoyer ! »** qui affiche un message de confirmation
+- Une **icône de fenêtre** personnalisée, embarquée comme ressource
+
+## Prérequis
+
+| Outil | Version |
+|-------|---------|
+| Windows | 10 ou 11 |
+| [.NET SDK](https://dotnet.microsoft.com/download/dotnet/8.0) | 8.0 ou plus |
+| Visual Studio (optionnel) | 2022, avec la charge de travail *Développement .NET Desktop* |
+
+## Installation et lancement
+
+```bash
+git clone https://github.com/Abderrahman90/tryWPF.git
+cd tryWPF
+dotnet run --project WpfApp1
+```
+
+Avec Visual Studio : ouvrir `WpfApp1.sln`, puis appuyer sur **F5**.
+
+## Structure du projet
+
+```
+tryWPF/
+├── WpfApp1.sln              # Solution Visual Studio
+└── WpfApp1/
+    ├── App.xaml(.cs)        # Point d'entrée de l'application
+    ├── MainWindow.xaml      # Interface : styles, champs, ComboBox, bouton
+    ├── MainWindow.xaml.cs   # Code-behind : gestion du clic
+    ├── WPF blue.png         # Icône de la fenêtre
+    └── WpfApp1.csproj       # Projet .NET 8 (net8.0-windows)
+```
+
+## Notions abordées
+
+| Notion | Où la trouver |
+|--------|---------------|
+| Mise en page avec `StackPanel` et `DockPanel` | `MainWindow.xaml` |
+| `Style` global appliqué à tous les `TextBox` | `Window.Resources` |
+| `ControlTemplate` avec `Border` et `CornerRadius` | `Window.Resources` |
+| `TemplateBinding` pour garder une propriété personnalisable | `Background` du `TextBox` |
+| Gestion d'événements (`Click`) dans le code-behind | `MainWindow.xaml.cs` |
+| Ressource image embarquée dans l'exécutable | `WpfApp1.csproj` |
+
+---
+
+## Mémo : méthode statique ou méthode d'instance
+
+Rendre une méthode **statique** ou passer par une **instance** pour appeler une méthode non statique a des effets sur la conception du code, les performances et la flexibilité.
+
+```csharp
+public class Calculatrice
+{
+    private int _total;                                     // état propre à chaque instance
+
+    public static int Additionner(int a, int b) => a + b;   // statique : aucun état nécessaire
+
+    public void Ajouter(int valeur) => _total += valeur;    // d'instance : modifie l'état de l'objet
+}
+
+int somme = Calculatrice.Additionner(2, 3);   // appel direct sur la classe
+
+var calc = new Calculatrice();                // création d'une instance
+calc.Ajouter(5);                              // appel sur l'objet
+```
+
+| | Méthode statique (`static`) | Méthode d'instance |
+|---|---|---|
+| **Appel** | Directement sur la classe | Sur un objet créé avec `new` |
+| **Accès aux données** | Membres statiques seulement | Membres statiques et membres d'instance |
+| **Usage typique** | Utilitaires, calculs, services partagés | Objets qui ont un état propre |
+| **Avantages** | Appel simple, légèrement plus rapide | Encapsulation, héritage, polymorphisme |
+| **Inconvénients** | Peu flexible, difficile à simuler (mock) dans les tests unitaires | Instance à créer, état à gérer |
+
+<details>
+<summary><b>Explication détaillée</b></summary>
+
+### 1. Méthode statique
+
+**Caractéristiques**
+- **Accès direct sans instance** : la méthode est liée à la classe elle-même et s'appelle sans créer d'objet.
+- **Partage des données** : elle ne peut pas accéder aux membres d'instance, seulement aux données statiques de la classe.
+- **Usage typique** : utilitaires ou opérations qui ne dépendent pas de l'état d'un objet (calculs mathématiques, services partagés).
+
+**Avantages**
+- **Simplicité** : pas besoin de créer une instance pour l'appeler.
+- **Performance** : l'appel est légèrement plus rapide, puisqu'il ne passe par aucun objet.
+- **Conception cohérente** : adaptée aux utilitaires et aux services globaux sans état.
+
+**Inconvénients**
+- **Manque de flexibilité** : pas d'accès aux données d'instance.
+- **Tests unitaires plus difficiles** : surtout quand la méthode est fortement couplée au reste du code.
+
+### 2. Méthode d'instance (non statique)
+
+**Caractéristiques**
+- **Accès via une instance** : il faut créer un objet avant d'appeler la méthode, qui peut alors lire et modifier l'état interne de cet objet.
+- **Encapsulation et flexibilité** : chaque objet a son propre état.
+
+**Avantages**
+- **Accès à l'état de l'objet** : lecture et modification des données propres à l'instance.
+- **Flexibilité** : chaque objet peut conserver un état différent.
+- **Extensibilité** : compatible avec l'héritage et le polymorphisme.
+
+**Inconvénients**
+- **Instance nécessaire** : créer des objets coûte de la mémoire et du temps, surtout s'ils sont nombreux.
+- **Complexité accrue** : gérer l'état des objets complique le code et les tests unitaires.
+
+</details>
+
+---
+
+<div align="center">
+
+Réalisé par **[Abderrahman90](https://github.com/Abderrahman90)**
+
+</div>
